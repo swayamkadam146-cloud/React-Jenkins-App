@@ -14,22 +14,25 @@ pipeline{
         }
         }
 
-        stage('Install Dependencies'){
-            steps{ sh "cd React-Jenkins-App"
-                sh "npm install"
-            echo "Dependencies installed successfully"
-    }
+        stage('Install Dependencies') {
+    steps {
+        dir('React-Jenkins-App') {
+            sh 'npm install'
         }
-    stage('Bulid'){
-            steps{ sh "npm run bulid"
-            echo "Build successfully"
-}
     }
+}
+        }
+    stage('Build') {
+    steps {
+        dir('React-Jenkins-App') {
+            sh 'npm run build'
+        }
+    }
+}
 stage('Deploy'){
             steps{ sh "sudo cp -r dist/* /var/www/html/"
             sh "sudo systemctl restart mginx"
             echo "Deployment successfully"
-}
 }
 }
 }
